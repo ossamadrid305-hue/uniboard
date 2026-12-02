@@ -1,0 +1,57 @@
+# Environment 1: runs INSIDE the Ubuntu VirtualBox VM.
+#   docker compose up -d --build
+# Web app  -> http://<VM-IP>:8080   (only published port)
+# Postgres -> reachable only on the internal "backend" network (no published port)
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: uniboard-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data      # named volume = persistent storage
+    networks:
+      - backend
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  web:
+    build: .
+    image: uniboard-web:2.0
+    container_name: uniboard-web
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      POSTGRES_HOST: db                      # service name resolved by Docker DNS
+      POSTGRES_PORT: "5432"
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      SECRET_KEY: ${SECRET_KEY}
+      ADMIN_USERNAME: ${ADMIN_USERNAME}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      DEPLOY_ENV: "VirtualBox VM + Docker (IaaS-style)"
+      NODE_ENV: production
+    ports:
+      - "8080:5000"                          # host(VM) port 8080 -> container port 5000
+    networks:
+      - frontend
+      - backend
+
+networks:
+  frontend:            # web container's route to the outside (published port)
+  backend:
+    internal: true     # no external access: only web <-> db traffic
+
+volumes:
+  pgdata:
+    name: uniboard_pgdata
