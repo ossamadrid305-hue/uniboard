@@ -12,11 +12,18 @@ nav a.on, nav a:hover { color:#fff; border-bottom:2px solid #fff; }
 main { padding: 28px 20px 40px; min-height: 70vh; }
 h1 { font-size: 28px; margin: 0 0 18px; }
 h2 { font-size: 20px; margin: 28px 0 12px; }
-.hero { background:#fff; border:1px solid var(--line); border-radius:10px; padding:28px; }
-.hero p { color: var(--muted); max-width: 640px; }
-.stats { display:flex; gap:28px; margin-top:12px; }
-.stats b { font-size:28px; display:block; color:var(--brand); }
-.stats span { color:var(--muted); font-size:13px; }
+/* Home banner: centered text over the campus photo, darkened so white text stays readable */
+.hero {
+  position:relative; overflow:hidden; border-radius:10px; text-align:center; color:#fff;
+  padding:56px 28px; min-height:300px; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  background: linear-gradient(rgba(10,30,55,.30), rgba(10,30,55,.55)), url("/campus.png") center / cover no-repeat;
+}
+.hero h1 { font-size:34px; text-shadow:0 2px 8px rgba(0,0,0,.45); }
+.hero p { color:#e8eef5; max-width:640px; margin:0 auto; text-shadow:0 1px 4px rgba(0,0,0,.5); }
+.stats { display:flex; justify-content:center; gap:40px; margin-top:20px; }
+.stats b { font-size:32px; display:block; color:#fff; }
+.stats span { color:#dbe7f3; font-size:13px; }
+@media (max-width: 640px) { .hero { padding:40px 18px; min-height:260px; } .hero h1 { font-size:26px; } }
 .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:18px 20px; margin-bottom:14px; }
 .card h3 { margin: 4px 0 6px; font-size:17px; }
 .card p { margin: 0 0 8px; }
