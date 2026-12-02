@@ -16,6 +16,7 @@ services:
     region: frankfurt
     # Build the React app, then install the API's production dependencies.
     buildCommand: npm ci --prefix frontend && npm run build --prefix frontend && npm ci --omit=dev --prefix backend
+
     startCommand: node backend/src/server.js   # serves /api and the React build (frontend/dist)
     healthCheckPath: /health
     envVars:
