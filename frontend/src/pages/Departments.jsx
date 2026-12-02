@@ -16,9 +16,7 @@ export default function Departments() {
               <h3>{d.name}</h3>
               <p>{d.description}</p>
               <dl>
-                <dt>Head</dt><dd>{d.head}</dd>
                 <dt>Building</dt><dd>{d.building}</dd>
-                <dt>Contact</dt><dd>{d.email}</dd>
               </dl>
               <Link to={`/news?department=${d.id}`}>{d.n_announcements} announcement(s) →</Link>
             </article>

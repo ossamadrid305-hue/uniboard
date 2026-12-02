@@ -1,4 +1,4 @@
-:root { --ink:#1d2733; --muted:#5d6b7a; --line:#dde3ea; --brand:#1f4e79; --bg:#f6f8fa; --ok:#1f7a4d; --bad:#b3261e; }
+:root { --ink:#1d2733; --muted:#5d6b7a; --line:#dde3ea; --brand:#1f4e79; --bg:#ffffff; --ok:#1f7a4d; --bad:#b3261e; }
 * { box-sizing: border-box; }
 body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:var(--bg); line-height:1.5; }
 .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
@@ -9,21 +9,21 @@ body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans
 .brand { display:flex; align-items:center; }
 nav a, nav .link { color:#dbe7f3; text-decoration:none; margin-left:18px; font-size:15px; }
 nav a.on, nav a:hover { color:#fff; border-bottom:2px solid #fff; }
-main { padding: 28px 20px 40px; min-height: 70vh; }
+/* "main.wrap" so this wins over .wrap's "padding: 0 20px" (gives the white gap under the header) */
+main.wrap { padding-top: 36px; padding-bottom: 40px; min-height: 70vh; }
 h1 { font-size: 28px; margin: 0 0 18px; }
 h2 { font-size: 20px; margin: 28px 0 12px; }
 /* Home banner: centered text over the campus photo, darkened so white text stays readable */
 .hero {
   position:relative; overflow:hidden; border-radius:10px; text-align:center; color:#fff;
-  padding:56px 28px; min-height:300px; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  /* 220px tall = the photo's own height, so at full width (940px) it is shown whole */
+  min-height:220px;
+  padding:24px 28px; display:flex; flex-direction:column; align-items:center; justify-content:center;
   background: linear-gradient(rgba(10,30,55,.30), rgba(10,30,55,.55)), url("/campus.png") center / cover no-repeat;
 }
-.hero h1 { font-size:34px; text-shadow:0 2px 8px rgba(0,0,0,.45); }
+.hero h1 { font-size:32px; margin-bottom:12px; text-shadow:0 2px 8px rgba(0,0,0,.45); }
 .hero p { color:#e8eef5; max-width:640px; margin:0 auto; text-shadow:0 1px 4px rgba(0,0,0,.5); }
-.stats { display:flex; justify-content:center; gap:40px; margin-top:20px; }
-.stats b { font-size:32px; display:block; color:#fff; }
-.stats span { color:#dbe7f3; font-size:13px; }
-@media (max-width: 640px) { .hero { padding:40px 18px; min-height:260px; } .hero h1 { font-size:26px; } }
+@media (max-width: 640px) { .hero { padding:24px 18px; } .hero h1 { font-size:24px; } }
 .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:18px 20px; margin-bottom:14px; }
 .card h3 { margin: 4px 0 6px; font-size:17px; }
 .card p { margin: 0 0 8px; }
