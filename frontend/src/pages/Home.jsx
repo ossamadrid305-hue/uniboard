@@ -11,9 +11,9 @@ export default function Home() {
   return (
     <>
       <section className="hero">
-        <h1>Université des Hauts-Plateaux</h1>
+        <h1>University M'hamed Bougara of Boumerdes</h1>
         <p>
-          A public university of five departments serving students, staff and visitors. UniBoard brings
+          A public university of five departments serving students, staff and visitors. UMBB brings
           together department information and the latest official announcements.
         </p>
         <div className="stats">

@@ -27,7 +27,7 @@ export default function Layout() {
       <header className="topbar">
         <div className="wrap">
           <Link className="brand" to="/">
-            <span className="logo">UHP</span> UniBoard
+            <img className="logo" src="/logo.png" alt="University of Boumerdes logo" /> UMBB
           </Link>
           <nav>
             <NavLink to="/" end className={navClass}>Home</NavLink>
