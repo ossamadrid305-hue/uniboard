@@ -5,11 +5,10 @@ import { config } from "./config.js";
 import { query } from "./db.js";
 
 const COOKIE = "uniboard_session";
-const MAX_AGE_MS = 8 * 60 * 60 * 1000; // 8 hours
+const MAX_AGE_MS = 8 * 60 * 60 * 1000;
 const scrypt = promisify(crypto.scrypt);
 const KEY_LEN = 64;
 
-// ---------- password hashing (salted scrypt, stored as "scrypt$<salt>$<hash>") ----------
 export async function hashPassword(password) {
   const salt = crypto.randomBytes(16).toString("hex");
   const key = await scrypt(String(password), salt, KEY_LEN);
@@ -24,11 +23,8 @@ export async function verifyPassword(password, stored) {
   return expected.length === key.length && crypto.timingSafeEqual(key, expected);
 }
 
-// A fixed hash used when the username does not exist, so the response time
-// does not reveal which usernames are valid.
 const DUMMY_HASH = hashPassword(crypto.randomBytes(16).toString("hex"));
 
-/** Returns the admin row ({id, username}) if the credentials are valid, else null. */
 export async function checkCredentials(username, password) {
   const { rows } = await query("SELECT id, username, password_hash FROM admins WHERE username = $1", [
     String(username).trim(),
@@ -40,7 +36,6 @@ export async function checkCredentials(username, password) {
   return { id: admin.id, username: admin.username };
 }
 
-/** Creates the first admin from ADMIN_USERNAME / ADMIN_PASSWORD when the admins table is empty. */
 export async function seedFirstAdmin() {
   const hash = await hashPassword(config.adminPassword);
   const { rowCount } = await query(
@@ -52,7 +47,6 @@ export async function seedFirstAdmin() {
   if (rowCount) console.log(`[uniboard] created first admin "${config.adminUsername}" from environment`);
 }
 
-// ---------- session cookie ----------
 export function setSessionCookie(req, res, admin) {
   const token = jwt.sign({ sub: admin.username, aid: admin.id, role: "admin" }, config.secretKey, {
     expiresIn: MAX_AGE_MS / 1000,
@@ -60,7 +54,7 @@ export function setSessionCookie(req, res, admin) {
   res.cookie(COOKIE, token, {
     httpOnly: true,
     sameSite: "lax",
-    secure: req.secure, // true behind HTTPS (Render), false on the VM over plain HTTP
+    secure: req.secure,
     maxAge: MAX_AGE_MS,
     path: "/",
   });
@@ -80,7 +74,6 @@ function decodeToken(req) {
   }
 }
 
-/** Returns {id, username} of the logged-in admin, checking the account still exists. */
 export async function currentAdmin(req) {
   const payload = decodeToken(req);
   if (!payload || payload.role !== "admin" || !payload.aid) return null;

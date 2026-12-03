@@ -24,7 +24,6 @@ export function AuthProvider({ children }) {
     setUser({ loading: false, isAdmin: false, username: null });
   }, []);
 
-  // Called when the API answers 401 (e.g. the session cookie expired).
   const expire = useCallback(() => setUser({ loading: false, isAdmin: false, username: null }), []);
 
   return <AuthContext.Provider value={{ user, login, logout, expire }}>{children}</AuthContext.Provider>;

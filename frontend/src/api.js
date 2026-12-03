@@ -1,4 +1,3 @@
-// Small fetch wrapper for the Express API (same origin; cookies carry the admin session).
 async function request(method, url, body) {
   const res = await fetch(url, {
     method,

@@ -1,6 +1,3 @@
--- UniBoard schema. Safe to run on every start: creates tables only if missing
--- and seeds fictional sample data only when the tables are empty.
-
 CREATE TABLE IF NOT EXISTS departments (
     id          SERIAL PRIMARY KEY,
     name        VARCHAR(120) NOT NULL UNIQUE,
@@ -19,9 +16,6 @@ CREATE TABLE IF NOT EXISTS announcements (
     updated_at    TIMESTAMPTZ
 );
 
--- Administrator accounts. Passwords are stored only as salted scrypt hashes.
--- The first admin is created by the app at start-up from ADMIN_USERNAME / ADMIN_PASSWORD
--- when this table is empty; more admins are added from the Admins page.
 CREATE TABLE IF NOT EXISTS admins (
     id            SERIAL PRIMARY KEY,
     username      VARCHAR(60) NOT NULL UNIQUE,

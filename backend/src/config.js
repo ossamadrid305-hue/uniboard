@@ -1,10 +1,8 @@
-// All configuration comes from environment variables (same names as before).
 import crypto from "node:crypto";
 import os from "node:os";
 
 const env = process.env;
 
-// Render provides DATABASE_URL; Docker Compose builds it from POSTGRES_* vars.
 const databaseUrl =
   env.DATABASE_URL ||
   `postgresql://${encodeURIComponent(env.POSTGRES_USER || "uniboard")}:${encodeURIComponent(
@@ -18,7 +16,6 @@ if (!env.SECRET_KEY) {
 export const config = {
   port: Number(env.PORT || 5000),
   databaseUrl,
-  // Set PGSSL=true when connecting to a database that requires TLS (e.g. Render external URL).
   pgSsl: env.PGSSL === "true",
   secretKey: env.SECRET_KEY || crypto.randomBytes(32).toString("hex"),
   adminUsername: env.ADMIN_USERNAME || "admin",

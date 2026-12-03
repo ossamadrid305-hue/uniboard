@@ -9,14 +9,11 @@ body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans
 .brand { display:flex; align-items:center; }
 nav a, nav .link { color:#dbe7f3; text-decoration:none; margin-left:18px; font-size:15px; }
 nav a.on, nav a:hover { color:#fff; border-bottom:2px solid #fff; }
-/* "main.wrap" so this wins over .wrap's "padding: 0 20px" (gives the white gap under the header) */
 main.wrap { padding-top: 36px; padding-bottom: 40px; min-height: 70vh; }
 h1 { font-size: 28px; margin: 0 0 18px; }
 h2 { font-size: 20px; margin: 28px 0 12px; }
-/* Home banner: centered text over the campus photo, darkened so white text stays readable */
 .hero {
   position:relative; overflow:hidden; border-radius:10px; text-align:center; color:#fff;
-  /* 220px tall = the photo's own height, so at full width (940px) it is shown whole */
   min-height:220px;
   padding:24px 28px; display:flex; flex-direction:column; align-items:center; justify-content:center;
   background: linear-gradient(rgba(10,30,55,.30), rgba(10,30,55,.55)), url("/campus.png") center / cover no-repeat;
@@ -54,7 +51,6 @@ a { color: var(--brand); }
 .foot { color: var(--muted); font-size: 13px; padding: 20px; border-top:1px solid var(--line); }
 @media (max-width: 640px) { nav a { margin-left:10px; font-size:14px; } .topbar .wrap { height:auto; flex-direction:column; padding:10px; } }
 
-/* React version additions */
 nav .link { margin-left: 18px; }
 nav .link:hover { color: #fff; }
 .btn:disabled { opacity: .6; cursor: default; }

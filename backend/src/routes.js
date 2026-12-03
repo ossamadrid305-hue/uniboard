@@ -26,7 +26,6 @@ function validateAnnouncement(body) {
   return { title, text, dept };
 }
 
-// ---------- meta / health ----------
 api.get("/meta", (_req, res) => {
   res.json({ deployEnv: config.deployEnv, hostname: config.hostname });
 });
@@ -39,7 +38,6 @@ api.get("/stats", async (_req, res) => {
   res.json(rows[0]);
 });
 
-// ---------- departments ----------
 api.get("/departments", async (_req, res) => {
   const { rows } = await query(
     `SELECT d.*, COUNT(a.id)::int AS n_announcements
@@ -49,7 +47,6 @@ api.get("/departments", async (_req, res) => {
   res.json(rows);
 });
 
-// ---------- announcements (public read) ----------
 api.get("/announcements", async (req, res) => {
   const params = [];
   let sql = ANNOUNCEMENT_SELECT;
@@ -76,7 +73,6 @@ api.get("/announcements/:id", async (req, res) => {
   res.json(rows[0]);
 });
 
-// ---------- authentication ----------
 api.post("/auth/login", async (req, res) => {
   const { username = "", password = "" } = req.body ?? {};
   const admin = await checkCredentials(username, password);
@@ -95,7 +91,6 @@ api.get("/auth/me", async (req, res) => {
   res.json(admin ? { id: admin.id, username: admin.username, isAdmin: true } : { id: null, username: null, isAdmin: false });
 });
 
-// ---------- admin accounts (admin only) ----------
 const USERNAME_RE = /^[A-Za-z0-9_.-]{3,60}$/;
 const MIN_PASSWORD = 8;
 
@@ -144,7 +139,6 @@ api.put("/auth/password", requireAdmin, async (req, res) => {
   res.json({ ok: true });
 });
 
-// ---------- announcements (admin write) ----------
 api.post("/announcements", requireAdmin, async (req, res) => {
   const v = validateAnnouncement(req.body);
   if (v.error) return res.status(400).json({ error: v.error });

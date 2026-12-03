@@ -1,11 +1,8 @@
-# Environment 2: Render Blueprint (PaaS).
-# Render dashboard -> New -> Blueprint -> select this repository.
-# ADMIN_PASSWORD is marked sync:false, so Render asks for it at creation time.
 databases:
   - name: uniboard-db
     databaseName: uniboard
     user: uniboard
-    plan: free            # check current free-tier limits before submitting
+    plan: free
     region: frankfurt
 
 services:
@@ -14,9 +11,8 @@ services:
     runtime: node
     plan: free
     region: frankfurt
-    # Build the React app, then install the API's production dependencies.
     buildCommand: npm ci --include=dev --prefix frontend && npm run build --prefix frontend && npm ci --omit=dev --prefix backend
-    startCommand: node backend/src/server.js   # serves /api and the React build (frontend/dist)
+    startCommand: node backend/src/server.js
     healthCheckPath: /health
     envVars:
       - key: NODE_VERSION

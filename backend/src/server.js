@@ -1,10 +1,3 @@
-/**
- * UniBoard - university information and announcement system.
- *
- * Express REST API + PostgreSQL. In production the same process also serves
- * the built React app (frontend/dist), so one container / one Render service
- * hosts the whole web tier, exactly like before.
- */
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -20,11 +13,10 @@ const STATIC_DIR = process.env.STATIC_DIR || path.resolve(__dirname, "..", "..",
 
 const app = express();
 app.disable("x-powered-by");
-app.set("trust proxy", 1); // Render / reverse proxies terminate TLS
+app.set("trust proxy", 1);
 app.use(express.json({ limit: "100kb" }));
 app.use(cookieParser());
 
-// Used by Render health checks and by the team to test DB connectivity.
 async function health(_req, res) {
   try {
     await query("SELECT 1");
@@ -39,7 +31,6 @@ app.get("/api/health", health);
 app.use("/api", api);
 app.use("/api", (_req, res) => res.status(404).json({ error: "Not found." }));
 
-// Serve the React build (single-page app: unknown paths return index.html).
 if (fs.existsSync(path.join(STATIC_DIR, "index.html"))) {
   app.use(express.static(STATIC_DIR, { index: false, maxAge: "1h" }));
   app.get("/{*splat}", (_req, res) => res.sendFile(path.join(STATIC_DIR, "index.html")));
@@ -47,7 +38,6 @@ if (fs.existsSync(path.join(STATIC_DIR, "index.html"))) {
   console.warn(`[uniboard] no frontend build at ${STATIC_DIR} (API only; use the Vite dev server)`);
 }
 
-// Errors thrown in async handlers end up here (Express 5 forwards rejected promises).
 app.use((err, _req, res, _next) => {
   console.error("[uniboard]", err);
   if (err.type === "entity.parse.failed") return res.status(400).json({ error: "Invalid JSON." });
