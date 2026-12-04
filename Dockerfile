@@ -16,5 +16,7 @@ COPY backend/ ./
 COPY --from=frontend /build/frontend/dist ./public
 
 USER node
-EXPOSE 5000
+EXPOSE 5000 
+HEALTHCHECK --interval=15s --timeout=3s --start-period=20s --retries=5 \
+  CMD wget -qO- http://127.0.0.1:5000/health || exit 1
 CMD ["node", "src/server.js"]
